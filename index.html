@@ -245,27 +245,40 @@ body.ready .ln>span{animation:rise 1.1s var(--ease) var(--d,0s) forwards}
 .hero-tag{font-family:var(--serif);font-style:italic;font-size:clamp(22px,4.6vw,34px);margin:18px 0 32px;
   color:rgba(245,241,232,.92)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.birthday-sign{position:absolute;z-index:3;top:clamp(112px,17vh,190px);right:clamp(24px,8vw,120px);
-  width:clamp(142px,17vw,218px);padding:13px 0 12px 17px;border-left:1px solid rgba(198,161,91,.72);
-  display:flex;flex-direction:column;align-items:flex-start;color:var(--ivory);
-  background:linear-gradient(90deg,rgba(16,16,16,.26),transparent);pointer-events:none}
-.birthday-kicker,.birthday-note{font-size:8px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-.birthday-number{font-family:var(--serif);font-size:clamp(76px,10vw,124px);font-weight:400;line-height:.82;
-  letter-spacing:-.08em;color:rgba(198,161,91,.82);text-shadow:0 0 34px rgba(198,161,91,.12)}
-.birthday-rule{width:100%;height:1px;margin:13px 0 10px;background:linear-gradient(90deg,var(--gold),transparent)}
-.birthday-copy{font-size:10px;line-height:1.7;letter-spacing:.19em}
-.birthday-note{margin-top:12px;font-size:7px;letter-spacing:.17em;color:rgba(245,241,232,.62)}
-@keyframes birthdayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-body.ready .birthday-sign{animation:fadeUp 1s var(--ease) var(--d,0s) forwards,birthdayFloat 5s ease-in-out 2.2s infinite}
+/* A wordless birthday seal: a small visual signature, not a party banner. */
+.birthday-sign{position:absolute;z-index:3;top:clamp(116px,17vh,188px);right:clamp(25px,9vw,132px);
+  width:clamp(132px,15vw,184px);aspect-ratio:1;display:grid;place-items:center;
+  border:1px solid rgba(198,161,91,.42);border-radius:50%;color:var(--gold);
+  background:radial-gradient(circle at 50% 46%,rgba(198,161,91,.13),rgba(16,16,16,.08) 64%,transparent 65%);
+  box-shadow:inset 0 0 0 7px rgba(198,161,91,.035),0 0 54px rgba(198,161,91,.08);
+  pointer-events:none;opacity:0;transform:scale(.82) rotate(-9deg)}
+.birthday-sign::before,.birthday-sign::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.birthday-sign::before{inset:9px;border:1px dashed rgba(198,161,91,.32)}
+.birthday-sign::after{width:7px;height:7px;top:13px;right:25px;background:var(--gold);
+  box-shadow:-91px 35px 0 -1px rgba(198,161,91,.8),-22px 104px 0 -2px rgba(198,161,91,.8)}
+.birthday-cake{width:55%;height:55%;overflow:visible;filter:drop-shadow(0 0 15px rgba(198,161,91,.2))}
+.birthday-spark{position:absolute;width:8px;height:8px;color:var(--ivory);opacity:.78}
+.birthday-spark::before,.birthday-spark::after{content:"";position:absolute;background:currentColor;left:50%;top:0;transform:translateX(-50%);border-radius:2px}
+.birthday-spark::before{width:1px;height:8px}
+.birthday-spark::after{width:8px;height:1px;top:3.5px}
+.birthday-spark.one{top:22%;left:18%;transform:scale(.8)}
+.birthday-spark.two{right:17%;bottom:24%;transform:scale(.55);color:var(--gold)}
+@keyframes sealReveal{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes sealFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes sealPulse{0%,100%{box-shadow:inset 0 0 0 7px rgba(198,161,91,.035),0 0 40px rgba(198,161,91,.06)}
+  50%{box-shadow:inset 0 0 0 7px rgba(198,161,91,.07),0 0 62px rgba(198,161,91,.17)}}
+body.ready .birthday-sign{animation:sealReveal .9s var(--ease) 1.1s forwards,sealFloat 5s ease-in-out 2.2s infinite,sealPulse 4.5s ease-in-out 2.2s infinite}
+.birthday-sign svg .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flameDance 1.15s ease-in-out infinite alternate}
+@keyframes flameDance{from{transform:rotate(-7deg) scale(.94)}to{transform:rotate(7deg) scale(1.08)}}
 @media(max-width:600px){
-  .birthday-sign{top:clamp(105px,15vh,145px);right:20px;width:128px;padding-left:12px}
-  .birthday-kicker{font-size:6px;letter-spacing:.15em}
-  .birthday-number{font-size:76px}
-  .birthday-rule{margin:9px 0 7px}
-  .birthday-copy{font-size:8px;letter-spacing:.14em}
-  .birthday-note{font-size:6px;letter-spacing:.1em}
+  .birthday-sign{top:clamp(116px,16vh,152px);right:20px;width:112px}
+  .birthday-sign::before{inset:7px}
+  .birthday-sign::after{top:11px;right:20px;box-shadow:-76px 28px 0 -1px rgba(198,161,91,.8),-18px 87px 0 -2px rgba(198,161,91,.8)}
 }
-@media(prefers-reduced-motion:reduce){body.ready .birthday-sign{animation:fadeUp 1s var(--ease) var(--d,0s) forwards}}
+@media(prefers-reduced-motion:reduce){
+  body.ready .birthday-sign{animation:sealReveal .01ms forwards}
+  .birthday-sign svg .flame{animation:none}
+}
 .cue{position:absolute;right:28px;bottom:34px;z-index:2;display:none;writing-mode:vertical-rl;
   font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gray)}
 .cue::after{content:"";width:1px;height:56px;margin-top:14px;background:linear-gradient(var(--gold),transparent);
@@ -534,12 +547,17 @@ body.ready .birthday-sign{animation:fadeUp 1s var(--ease) var(--d,0s) forwards,b
       </div>
       <div class="hero-img" id="heroImg"></div>
       <div class="hero-shade"></div>
-      <aside class="birthday-sign hf" style="--d:1.05s" aria-label="Birthday edition">
-        <span class="birthday-kicker">A PERSONAL MILESTONE</span>
-        <strong class="birthday-number">01</strong>
-        <span class="birthday-rule"></span>
-        <span class="birthday-copy">ANOTHER YEAR<br>ANOTHER VISION</span>
-        <span class="birthday-note">HAPPY BIRTHDAY TO ME</span>
+      <aside class="birthday-sign" aria-label="Decorative birthday cake emblem" title="A little celebration">
+        <span class="birthday-spark one"></span><span class="birthday-spark two"></span>
+        <svg class="birthday-cake" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 17c-7 8-7 13 0 17 7-4 7-9 0-17Z" fill="#D7B477" class="flame"/>
+          <path d="M60 36v13" stroke="#D7B477" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M31 55c0-5 4-9 9-9h40c5 0 9 4 9 9v8H31v-8Z" fill="rgba(198,161,91,.19)" stroke="#C6A15B" stroke-width="2"/>
+          <path d="M31 63h58v25c0 5-4 9-9 9H40c-5 0-9-4-9-9V63Z" fill="rgba(198,161,91,.12)" stroke="#C6A15B" stroke-width="2"/>
+          <path d="M31 69c7 0 7-6 14-6s7 6 14 6 7-6 14-6 7 6 16 6" stroke="#E5D0A5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 99h76" stroke="#C6A15B" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          <path d="M42 81v8m18-8v8m18-8v8" stroke="#E5D0A5" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+        </svg>
       </aside>
 
       <div class="wrap hero-inner">
