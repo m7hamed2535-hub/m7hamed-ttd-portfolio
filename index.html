@@ -148,19 +148,14 @@ body.cur-hide .cursor-dot,body.cur-hide .cursor-ring{opacity:0}
 #intro.open .p-l{transform:translateX(-101%)}
 #intro.open .p-r{transform:translateX(101%)}
 .intro-core{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;padding:24px;transition:opacity .5s,transform .8s;isolation:isolate}
-.intro-core::before{content:"01";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-53%);
-  font-family:var(--serif);font-size:clamp(260px,62vw,760px);font-weight:600;line-height:.8;
-  letter-spacing:-.08em;color:rgba(198,161,91,.055);pointer-events:none}
-.intro-core::after{content:"BIRTHDAY EDITION  /  2026";position:absolute;top:8vh;left:50%;
-  transform:translateX(-50%);font-size:9px;letter-spacing:.42em;color:rgba(245,241,232,.42);white-space:nowrap}
+  justify-content:center;text-align:center;padding:20px;transition:opacity .5s,transform .8s}
 #intro.fade .intro-core{opacity:0;transform:scale(1.06)}
 .intro-glow{position:absolute;width:min(95vw,720px);aspect-ratio:1;opacity:0;
   background:radial-gradient(circle,rgba(198,161,91,.3),transparent 62%)}
 #intro.show .intro-glow{animation:glowIn 2.4s ease .1s forwards}
 @keyframes glowIn{to{opacity:1}}
-.intro-title{position:relative;max-width:94vw;font-family:var(--sans);font-weight:500;
-  font-size:clamp(38px,10vw,116px);line-height:.98;letter-spacing:-.065em;text-transform:uppercase;white-space:normal}
+.intro-title{position:relative;font-family:var(--serif);font-weight:600;font-size:clamp(44px,13vw,122px);
+  line-height:1.05;letter-spacing:.02em;white-space:nowrap}
 .intro-title span{display:inline-block;opacity:0;transform:translateY(40px) scale(.92);filter:blur(12px);
   background:linear-gradient(100deg,#7a5c22 0%,#C6A15B 35%,#fff2c6 50%,#C6A15B 65%,#7a5c22 100%);
   background-size:300% 100%;background-position:100% 0;
@@ -176,8 +171,8 @@ body.cur-hide .cursor-dot,body.cur-hide .cursor-ring{opacity:0}
 #intro.show .flare{animation:flare 1.6s cubic-bezier(.2,.7,.2,1) 1s forwards}
 @keyframes flare{to{width:min(80vw,620px)}}
 .intro-sub,.intro-hello{position:relative;opacity:0}
-.intro-sub{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ivory)}
-.intro-hello{margin-top:14px;font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.intro-sub{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--ivory)}
+.intro-hello{margin-top:10px;font-size:13px;letter-spacing:.12em;color:var(--gray)}
 #intro.show .intro-sub{animation:fadeUp 1s var(--ease) 1.6s forwards}
 #intro.show .intro-hello{animation:fadeUp 1s var(--ease) 1.9s forwards}
 
@@ -251,7 +246,7 @@ body.ready .ln>span{animation:rise 1.1s var(--ease) var(--d,0s) forwards}
   color:rgba(245,241,232,.92)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 /* A wordless birthday seal: a small visual signature, not a party banner. */
-.birthday-sign{position:absolute;z-index:3;top:clamp(104px,13vh,150px);left:clamp(24px,7vw,100px);right:auto;
+.birthday-sign{position:absolute;z-index:3;top:clamp(116px,17vh,188px);right:clamp(25px,9vw,132px);
   width:clamp(132px,15vw,184px);aspect-ratio:1;display:grid;place-items:center;
   border:1px solid rgba(198,161,91,.42);border-radius:50%;color:var(--gold);
   background:radial-gradient(circle at 50% 46%,rgba(198,161,91,.13),rgba(16,16,16,.08) 64%,transparent 65%);
@@ -276,9 +271,9 @@ body.ready .birthday-sign{animation:sealReveal .9s var(--ease) 1.1s forwards,sea
 .birthday-sign svg .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flameDance 1.15s ease-in-out infinite alternate}
 @keyframes flameDance{from{transform:rotate(-7deg) scale(.94)}to{transform:rotate(7deg) scale(1.08)}}
 @media(max-width:600px){
-  .birthday-sign{top:104px;left:18px;right:auto;width:96px}
+  .birthday-sign{top:clamp(116px,16vh,152px);right:20px;width:112px}
   .birthday-sign::before{inset:7px}
-  .birthday-sign::after{top:10px;right:17px;box-shadow:-64px 24px 0 -1px rgba(198,161,91,.8),-16px 74px 0 -2px rgba(198,161,91,.8)}
+  .birthday-sign::after{top:11px;right:20px;box-shadow:-76px 28px 0 -1px rgba(198,161,91,.8),-18px 87px 0 -2px rgba(198,161,91,.8)}
 }
 @media(prefers-reduced-motion:reduce){
   body.ready .birthday-sign{animation:sealReveal .01ms forwards}
@@ -813,7 +808,7 @@ function resolveImage(base) {
 var login = $('#login'), intro = $('#intro'), app = $('#app'), entering = false;
 
 function buildTitle() {
-  var text = 'HAPPY BIRTHDAY', box = $('#introTitle');
+  var text = 'M7hamed TTD', box = $('#introTitle');
   box.innerHTML = '';
   for (var i = 0; i < text.length; i++) {
     var s = document.createElement('span');
@@ -829,7 +824,7 @@ function enterPortfolio() {
   var name = ($('#user').value || '').replace(/\s+/g, ' ').trim().slice(0, 24);
   $('#user').value = '';           // clear immediately - nothing is kept
   $('#pass').value = '';
-  $('#introHello').textContent = 'To Myself — Mohamed Elrayah · M7hamed TTD';
+  $('#introHello').textContent = name ? ('Welcome, ' + name) : 'Welcome';
   buildTitle();
 
   var k = reduce ? 0.25 : 1;
