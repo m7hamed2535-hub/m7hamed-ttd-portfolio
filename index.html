@@ -148,21 +148,14 @@ body.cur-hide .cursor-dot,body.cur-hide .cursor-ring{opacity:0}
 #intro.open .p-l{transform:translateX(-101%)}
 #intro.open .p-r{transform:translateX(101%)}
 .intro-core{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;padding:24px;transition:opacity .5s,transform .8s;isolation:isolate}
-.intro-core::before{content:"01";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-53%);
-  font-family:var(--serif);font-size:clamp(260px,62vw,760px);font-weight:600;line-height:.8;
-  letter-spacing:-.08em;color:rgba(198,161,91,.055);pointer-events:none}
-.intro-core::after{content:"BIRTHDAY EDITION  /  2026";position:absolute;top:8vh;left:50%;
-  transform:translateX(-50%);font-size:9px;letter-spacing:.42em;color:rgba(245,241,232,.42);
-  white-space:nowrap}
+  justify-content:center;text-align:center;padding:20px;transition:opacity .5s,transform .8s}
 #intro.fade .intro-core{opacity:0;transform:scale(1.06)}
-.intro-glow{position:absolute;width:min(95vw,820px);aspect-ratio:1;opacity:0;
-  background:radial-gradient(circle,rgba(198,161,91,.28),transparent 62%)}
+.intro-glow{position:absolute;width:min(95vw,720px);aspect-ratio:1;opacity:0;
+  background:radial-gradient(circle,rgba(198,161,91,.3),transparent 62%)}
 #intro.show .intro-glow{animation:glowIn 2.4s ease .1s forwards}
 @keyframes glowIn{to{opacity:1}}
-.intro-title{position:relative;max-width:94vw;font-family:var(--sans);font-weight:500;
-  font-size:clamp(38px,10vw,116px);line-height:.98;letter-spacing:-.065em;
-  text-transform:uppercase;white-space:normal}
+.intro-title{position:relative;font-family:var(--serif);font-weight:600;font-size:clamp(44px,13vw,122px);
+  line-height:1.05;letter-spacing:.02em;white-space:nowrap}
 .intro-title span{display:inline-block;opacity:0;transform:translateY(40px) scale(.92);filter:blur(12px);
   background:linear-gradient(100deg,#7a5c22 0%,#C6A15B 35%,#fff2c6 50%,#C6A15B 65%,#7a5c22 100%);
   background-size:300% 100%;background-position:100% 0;
@@ -178,18 +171,8 @@ body.cur-hide .cursor-dot,body.cur-hide .cursor-ring{opacity:0}
 #intro.show .flare{animation:flare 1.6s cubic-bezier(.2,.7,.2,1) 1s forwards}
 @keyframes flare{to{width:min(80vw,620px)}}
 .intro-sub,.intro-hello{position:relative;opacity:0}
-.intro-sub{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ivory)}
-.intro-hello{margin-top:14px;font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-@media(max-width:520px){
-  .intro-core{padding:18px}
-  .intro-core::after{top:6vh;font-size:8px;letter-spacing:.28em}
-  .intro-title{font-size:clamp(38px,11vw,64px);letter-spacing:-.055em}
-  .intro-sub{max-width:90vw;font-size:9px;letter-spacing:.22em;line-height:1.8}
-  .intro-hello{max-width:90vw;font-size:10px;line-height:1.8;letter-spacing:.12em}
-}
-@media(prefers-reduced-motion:reduce){
-  #intro.show .intro-title span,#intro.show .flare,#intro.show .intro-glow{animation-duration:.01ms!important}
-}
+.intro-sub{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--ivory)}
+.intro-hello{margin-top:10px;font-size:13px;letter-spacing:.12em;color:var(--gray)}
 #intro.show .intro-sub{animation:fadeUp 1s var(--ease) 1.6s forwards}
 #intro.show .intro-hello{animation:fadeUp 1s var(--ease) 1.9s forwards}
 
@@ -262,6 +245,27 @@ body.ready .ln>span{animation:rise 1.1s var(--ease) var(--d,0s) forwards}
 .hero-tag{font-family:var(--serif);font-style:italic;font-size:clamp(22px,4.6vw,34px);margin:18px 0 32px;
   color:rgba(245,241,232,.92)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.birthday-sign{position:absolute;z-index:3;top:clamp(112px,17vh,190px);right:clamp(24px,8vw,120px);
+  width:clamp(142px,17vw,218px);padding:13px 0 12px 17px;border-left:1px solid rgba(198,161,91,.72);
+  display:flex;flex-direction:column;align-items:flex-start;color:var(--ivory);
+  background:linear-gradient(90deg,rgba(16,16,16,.26),transparent);pointer-events:none}
+.birthday-kicker,.birthday-note{font-size:8px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.birthday-number{font-family:var(--serif);font-size:clamp(76px,10vw,124px);font-weight:400;line-height:.82;
+  letter-spacing:-.08em;color:rgba(198,161,91,.82);text-shadow:0 0 34px rgba(198,161,91,.12)}
+.birthday-rule{width:100%;height:1px;margin:13px 0 10px;background:linear-gradient(90deg,var(--gold),transparent)}
+.birthday-copy{font-size:10px;line-height:1.7;letter-spacing:.19em}
+.birthday-note{margin-top:12px;font-size:7px;letter-spacing:.17em;color:rgba(245,241,232,.62)}
+@keyframes birthdayFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+body.ready .birthday-sign{animation:fadeUp 1s var(--ease) var(--d,0s) forwards,birthdayFloat 5s ease-in-out 2.2s infinite}
+@media(max-width:600px){
+  .birthday-sign{top:clamp(105px,15vh,145px);right:20px;width:128px;padding-left:12px}
+  .birthday-kicker{font-size:6px;letter-spacing:.15em}
+  .birthday-number{font-size:76px}
+  .birthday-rule{margin:9px 0 7px}
+  .birthday-copy{font-size:8px;letter-spacing:.14em}
+  .birthday-note{font-size:6px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){body.ready .birthday-sign{animation:fadeUp 1s var(--ease) var(--d,0s) forwards}}
 .cue{position:absolute;right:28px;bottom:34px;z-index:2;display:none;writing-mode:vertical-rl;
   font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gray)}
 .cue::after{content:"";width:1px;height:56px;margin-top:14px;background:linear-gradient(var(--gold),transparent);
@@ -492,7 +496,7 @@ body.ready .ln>span{animation:rise 1.1s var(--ease) var(--d,0s) forwards}
     <div class="intro-glow"></div>
     <div class="intro-title" id="introTitle"></div>
     <div class="flare"></div>
-    <div class="intro-sub">01 December &mdash; The Next Chapter Begins</div>
+    <div class="intro-sub">Graphic Designer | Visual Creative</div>
     <div class="intro-hello" id="introHello"></div>
   </div>
 </div>
@@ -530,6 +534,13 @@ body.ready .ln>span{animation:rise 1.1s var(--ease) var(--d,0s) forwards}
       </div>
       <div class="hero-img" id="heroImg"></div>
       <div class="hero-shade"></div>
+      <aside class="birthday-sign hf" style="--d:1.05s" aria-label="Birthday edition">
+        <span class="birthday-kicker">A PERSONAL MILESTONE</span>
+        <strong class="birthday-number">01</strong>
+        <span class="birthday-rule"></span>
+        <span class="birthday-copy">ANOTHER YEAR<br>ANOTHER VISION</span>
+        <span class="birthday-note">HAPPY BIRTHDAY TO ME</span>
+      </aside>
 
       <div class="wrap hero-inner">
         <p class="eyebrow hf" style="--d:.9s">Graphic Designer | Visual Creative</p>
@@ -779,7 +790,7 @@ function resolveImage(base) {
 var login = $('#login'), intro = $('#intro'), app = $('#app'), entering = false;
 
 function buildTitle() {
-  var text = 'HAPPY BIRTHDAY', box = $('#introTitle');
+  var text = 'M7hamed TTD', box = $('#introTitle');
   box.innerHTML = '';
   for (var i = 0; i < text.length; i++) {
     var s = document.createElement('span');
@@ -795,7 +806,7 @@ function enterPortfolio() {
   var name = ($('#user').value || '').replace(/\s+/g, ' ').trim().slice(0, 24);
   $('#user').value = '';           // clear immediately - nothing is kept
   $('#pass').value = '';
-  $('#introHello').textContent = 'To Myself — Mohamed Elrayah · M7hamed TTD';
+  $('#introHello').textContent = name ? ('Welcome, ' + name) : 'Welcome';
   buildTitle();
 
   var k = reduce ? 0.25 : 1;
